@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Internal planning documents (kept on this computer only)
+PRD*.md
+DESIGN*.md
+CLAUDE*.md
+.claude/

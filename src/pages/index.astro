@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import { siteMeta, profile } from "../data/content";
+import { withBase } from "../utils/with-base";
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{siteMeta.title}</title>
+    <meta name="description" content={siteMeta.description} />
+    <meta name="theme-color" content="#FFFDF9" />
+    <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+  </head>
+  <body>
+    <Navbar />
+    <main>
+      <Hero />
+      <Projects />
+      <Contact />
+    </main>
+    <footer class="site-footer">
+      <div class="container">© {year} {profile.name}</div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-lg);
+    border-top: var(--border);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import { contacts, ui } from "../data/content";
+import ContactLink from "./ContactLink.astro";
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <h2 id="contact-title" class="section-title">{ui.contact.heading}</h2>
+    <p class="contact-intro">{ui.contact.intro}</p>
+    <ul class="contact-grid">
+      {contacts.map((contact) => <li><ContactLink contact={contact} /></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    border-top: var(--border);
+    background: var(--color-dim);
+  }
+
+  .contact .section-title {
+    margin-bottom: var(--space-md);
+  }
+
+  .contact-intro {
+    max-width: 60ch;
+    margin-bottom: var(--space-xl);
+    color: var(--color-charcoal);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

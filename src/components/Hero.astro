@@ -1,0 +1,118 @@
+---
+import { profile, ui } from "../data/content";
+import { withBase } from "../utils/with-base";
+---
+
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+    <img
+      class="hero-photo frame"
+      src={withBase(profile.photo)}
+      alt={profile.photoAlt}
+      width="800"
+      height="800"
+      fetchpriority="high"
+    />
+    <div class="hero-text">
+      <h1 id="hero-title" class="hero-title">{profile.name}</h1>
+      <p class="hero-roles">
+        {profile.roles.map((role, i) => (
+          <>
+            {i > 0 && <span class="hero-sep" aria-hidden="true">·</span>}
+            <span>{role}</span>
+          </>
+        ))}
+      </p>
+      <p class="hero-desc">{profile.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">{ui.hero.primaryCta}</a>
+        <a class="btn btn-secondary" href="#contact">{ui.hero.secondaryCta}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .hero-photo {
+    width: min(176px, 50vw);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+    line-height: 1.17;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    max-width: 60ch;
+    margin-top: var(--space-md);
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: min(calc(100svh - var(--nav-height)), 760px);
+      padding-block: var(--space-2xl);
+    }
+
+    .hero-inner {
+      grid-template-columns: minmax(220px, 320px) 1fr;
+      align-items: center;
+      gap: var(--space-2xl);
+    }
+
+    .hero-photo {
+      width: 100%;
+    }
+
+    .hero-title {
+      font-size: 3.25rem;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-roles {
+      font-size: 1rem;
+    }
+
+    .hero-desc {
+      font-size: 1.125rem;
+      line-height: 1.55;
+    }
+  }
+</style>

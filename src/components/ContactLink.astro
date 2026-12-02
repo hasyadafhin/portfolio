@@ -1,0 +1,102 @@
+---
+import type { Contact } from "../data/content";
+import Icon from "./Icon.astro";
+
+type Props = {
+  contact: Contact;
+};
+
+const { contact } = Astro.props;
+const isMail = contact.href.startsWith("mailto:");
+const external = isMail ? {} : { target: "_blank", rel: "noopener noreferrer" };
+
+// Gmail compose window addressed to the same mailbox (used on desktop, see script below).
+const address = isMail ? contact.href.slice("mailto:".length).split("?")[0] : "";
+const gmailUrl = isMail
+  ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(address)}`
+  : undefined;
+---
+
+<a class="contact-link" href={contact.href} data-gmail={gmailUrl} {...external}>
+  <Icon name={contact.kind} size={26} />
+  <span class="contact-text">
+    <span class="contact-label">{contact.label}</span>
+    <span class="contact-value">{contact.value}</span>
+  </span>
+  <span class="visually-hidden" data-new-tab hidden={isMail}>(opens in a new tab)</span>
+</a>
+
+<script>
+  // Desktop browsers often have no mail app, so "mailto:" does nothing there.
+  // Open Gmail's compose window instead. Phones (and no-JS) keep "mailto:".
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-gmail]")) {
+      link.href = link.dataset.gmail!;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.querySelector("[data-new-tab]")?.removeAttribute("hidden");
+    }
+  }
+</script>
+
+<style>
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 4rem;
+    padding: var(--space-sm) var(--space-md);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), color var(--ease);
+  }
+
+  .contact-link :global(.icon) {
+    flex-shrink: 0;
+  }
+
+  .contact-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .contact-label {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .contact-value {
+    color: var(--color-charcoal);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm-hover);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .contact-link:hover .contact-value {
+    color: var(--color-paper);
+  }
+
+  .contact-link:active {
+    transform: translate(4px, 4px);
+    box-shadow: var(--shadow-none);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-link:hover,
+    .contact-link:active {
+      transform: none;
+    }
+  }
+</style>

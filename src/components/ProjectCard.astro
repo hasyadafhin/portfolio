@@ -1,0 +1,213 @@
+---
+import type { Project } from "../data/content";
+import { ui } from "../data/content";
+import { withBase } from "../utils/with-base";
+import Icon from "./Icon.astro";
+
+type Props = {
+  project: Project;
+  // Full-width horizontal layout on desktop (featured card, or a leftover odd card).
+  wide?: boolean;
+};
+
+const { project, wide = false } = Astro.props;
+const external = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<article class:list={["project-card", "frame", { "is-wide": wide || project.featured }]} data-reveal>
+  {project.featured && <span class="featured-badge">{ui.projects.featured}</span>}
+
+  <div class:list={["project-media", { "is-contain": project.imageFit === "contain" }]}>
+    <img
+      src={withBase(project.image)}
+      alt={project.imageAlt}
+      width="1600"
+      height="1000"
+      style={project.imagePosition ? `object-position: ${project.imagePosition}` : undefined}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="project-body">
+    <p class="project-category">{project.category}</p>
+    <h3 class="project-title">{project.title}</h3>
+    <ul class="project-tools" aria-label="Tools">
+      {project.tools.map((tool) => <li class="tag">{tool}</li>)}
+    </ul>
+    <p class="project-desc">{project.description}</p>
+
+    <div class="project-actions">
+      {project.demoUrl && (
+        <a class="btn btn-primary" href={project.demoUrl} {...external}>
+          <Icon name="external" size={18} />
+          {ui.projects.demo}
+          <span class="visually-hidden">: {project.title} (opens in a new tab)</span>
+        </a>
+      )}
+      {project.githubUrl && (
+        <a
+          class:list={["btn", project.demoUrl ? "btn-secondary" : "btn-primary"]}
+          href={project.githubUrl}
+          {...external}
+        >
+          <Icon name="github" size={18} />
+          {ui.projects.github}
+          <span class="visually-hidden">: {project.title} (opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform var(--ease), box-shadow var(--ease), opacity 400ms ease-out, translate 400ms ease-out;
+  }
+
+  .project-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -0.9rem;
+    right: var(--space-md);
+    z-index: 1;
+    padding: 0.3rem 0.65rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .project-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: var(--border);
+    border-radius: 1px 1px 0 0;
+    background: var(--color-dim);
+  }
+
+  .project-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .project-media.is-contain {
+    background: var(--color-paper);
+  }
+
+  .project-media.is-contain img {
+    inset: var(--space-md);
+    width: calc(100% - 2 * var(--space-md));
+    height: calc(100% - 2 * var(--space-md));
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .project-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .project-category {
+    color: var(--color-charcoal);
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .project-title {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: var(--space-xs) 0 var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-tools .tag {
+    overflow-wrap: anywhere;
+  }
+
+  .project-desc {
+    color: var(--color-charcoal);
+    overflow-wrap: anywhere;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .project-body {
+      padding: var(--space-lg);
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+    }
+
+    .project-card.is-wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .project-card.is-wide {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+    }
+
+    .is-wide .project-media {
+      aspect-ratio: auto;
+      min-height: 100%;
+      border-bottom: 0;
+      border-right: var(--border);
+      border-radius: 1px 0 0 1px;
+    }
+
+    .is-wide .project-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover {
+      transform: none;
+    }
+  }
+</style>
